@@ -1,0 +1,10 @@
+# Everything needs a code owner's review; agent configuration, specs, schemas and policy above all.
+*                   @anandlonkar
+/.claude/           @anandlonkar
+/CLAUDE.md          @anandlonkar
+/AGENTS.md          @anandlonkar
+/.github/           @anandlonkar
+/policy/            @anandlonkar
+/specs/             @anandlonkar
+/schemas/           @anandlonkar
+/docs/adr/          @anandlonkar

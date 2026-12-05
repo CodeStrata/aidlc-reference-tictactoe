@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CodeStrata/aidlc-reference-tictactoe/schemas/game-state.schema.json",
+  "title": "GameState",
+  "description": "The full state of one tic-tac-toe game. See specs/game-rules.md.",
+  "type": "object",
+  "required": ["board", "next", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "board": {
+      "type": "array", "minItems": 9, "maxItems": 9,
+      "items": {"enum": ["X", "O", null]},
+      "description": "R1, R2: cells 0-8, row by row from the top left."
+    },
+    "next": {"enum": ["X", "O"], "description": "R3, R4: whose turn it is."},
+    "status": {"enum": ["playing", "won", "draw"], "description": "R8."},
+    "winner": {"enum": ["X", "O"]},
+    "line": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "integer", "minimum": 0, "maximum": 8}
+    }
+  },
+  "if": {"properties": {"status": {"const": "won"}}},
+  "then": {"required": ["winner", "line"]},
+  "else": {"not": {"anyOf": [{"required": ["winner"]}, {"required": ["line"]}]}}
+}

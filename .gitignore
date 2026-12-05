@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.audit/
+test-results/
+playwright-report/
+.claude/settings.local.json
+.env
+.env.*
