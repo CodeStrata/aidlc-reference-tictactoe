@@ -1,6 +1,6 @@
 # AI development policies
 
-Owner: @anandlonkar. Reviewed every quarter, when the scan is rerun (next: 2027-03).
+Owners: @anandlonkar, @sknampally. Reviewed every quarter, when the scan is rerun (next: 2027-03).
 
 ## Laws and obligations (GOVERN 1.1)
 The game collects no data and has no accounts, so privacy law does not apply. Obligations are the
