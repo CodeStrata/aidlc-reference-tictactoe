@@ -1,0 +1,9 @@
+:root { font-family: system-ui, sans-serif; color: #14201b; background: #f4f6f5; }
+main { max-width: 360px; margin: 48px auto; text-align: center; }
+.mode { border: 0; display: flex; gap: 16px; justify-content: center; }
+.board { display: grid; grid-template-columns: repeat(3, 96px); gap: 6px; justify-content: center; margin: 16px 0; }
+.cell { width: 96px; height: 96px; font-size: 44px; font-weight: 700; border: 2px solid #00120d; border-radius: 10px; background: #fff; cursor: pointer; }
+.cell:disabled { cursor: default; color: #00120d; }
+.cell.win { background: #89f537; }
+#new-game { padding: 8px 18px; border-radius: 8px; border: 0; background: #00120d; color: #89f537; font-weight: 700; cursor: pointer; }
+.about { font-size: 13px; color: #5b6b64; margin-top: 24px; }

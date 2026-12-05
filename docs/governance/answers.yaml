@@ -1,0 +1,10 @@
+# Readout answers for aidlc-assess --answers. Evidence for each is in docs/governance/policies.md.
+answers:
+  GOVERN 1.1: "yes"       # Laws and obligations documented
+  GOVERN 1.5: "yes"       # Quarterly review with an owner
+  GOVERN 2.2: "partial"   # Onboarding reading, no formal training
+  GOVERN 4.3: "yes"       # SECURITY.md reporting channel
+  GOVERN 6.1: "yes"       # Third-party agent component policy
+  GOVERN 6.2: "yes"       # No runtime model dependency
+  MANAGE 2.3: "yes"       # Incident procedure
+  MANAGE 4.3: "yes"       # Advisories to affected people

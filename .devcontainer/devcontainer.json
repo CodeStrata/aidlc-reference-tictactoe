@@ -1,0 +1,12 @@
+{
+  "name": "aidlc-reference-tictactoe",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "customizations": {
+    "vscode": {"extensions": ["dbaeumer.vscode-eslint", "anthropic.claude-code"]}
+  },
+  "remoteEnv": {"CLAUDE_CODE_ENABLE_TELEMETRY": "1"}
+}

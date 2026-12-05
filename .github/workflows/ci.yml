@@ -1,0 +1,45 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+  policy:
+    name: policy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Policy-as-code (conftest) on workflows and agent settings
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project openpolicyagent/conftest:v0.71.1 \
+            test --policy policy --all-namespaces .github/workflows .claude/settings.json
+      - name: Policy unit tests (opa test)
+        run: docker run --rm -v "$PWD:/project" -w /project openpolicyagent/opa:1.23.0 test policy -v
+      - name: Static analysis (semgrep)
+        run: |
+          python3 -m pip install --quiet semgrep==1.188.0
+          semgrep scan --config p/javascript --config p/typescript --error src

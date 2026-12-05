@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:" />
+    <title>Tic-tac-toe · AIDLC reference</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Tic-tac-toe</h1>
+      <fieldset class="mode">
+        <legend>Opponent</legend>
+        <label><input type="radio" name="mode" value="computer" checked /> Computer</label>
+        <label><input type="radio" name="mode" value="human" /> Another person</label>
+      </fieldset>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="board" class="board" role="grid" aria-label="Board"></div>
+      <button id="new-game" type="button">New game</button>
+      <p class="about">Built by coding agents behind enforced gates. <a href="https://github.com/CodeStrata/aidlc-reference-tictactoe">How</a>.</p>
+    </main>
+    <script type="module" src="/src/ui.ts"></script>
+  </body>
+</html>
