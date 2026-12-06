@@ -10,7 +10,8 @@ enforced gates. The game is small on purpose. The point is how it is built.
 - Record design decisions as ADRs in `docs/adr/`.
 - Keep game logic in `src/game.ts` pure (no DOM). UI lives in `src/ui.ts`.
 - Add or update tests with every change: unit tests in `tests/`, end-to-end tests in `tests/e2e/`.
-- Run `npm run check` (lint, types, unit tests) before opening a pull request.
+- Run `npm run check` (lint, types, unit tests) before opening a pull request. A pre-commit hook
+  (`.husky/pre-commit`) runs it on every commit. Never skip it with `--no-verify`.
 - Mark AI-assisted commits with a `Co-Authored-By:` trailer naming the agent.
 
 ## Boundaries
