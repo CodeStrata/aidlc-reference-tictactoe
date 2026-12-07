@@ -15,4 +15,5 @@ show), and every NIST AI RMF subcategory the scan evidences **Met**. See
 ## Develop
 - Rules: [specs/game-rules.md](specs/game-rules.md); state: [schemas/game-state.schema.json](schemas/game-state.schema.json).
 - `npm run check` runs lint, types and unit tests; `npm run test:e2e` runs the browser test.
+- `npm install` sets up a pre-commit hook (husky) that runs `npm run check` before each commit.
 - Open a pull request. CI runs tests and policy checks, and a code owner reviews.
