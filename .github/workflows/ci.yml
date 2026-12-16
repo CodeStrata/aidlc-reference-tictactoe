@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: rerun policy and Semgrep rules against unchanged code
 permissions:
   contents: read
 concurrency:

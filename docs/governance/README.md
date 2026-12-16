@@ -13,6 +13,14 @@ This repository is governed to the AIDLC rubric in
 | Audit and provenance | Signed commits required; `Co-Authored-By` trailers on AI-assisted commits; `.claude/hooks/audit-log.sh` and OpenTelemetry tool events |
 | Dev environment and sandboxing | `.devcontainer/`, Claude Code sandbox enabled |
 
+## Risk records
+- `risk-register.md`: the AI risks of building this repository with agents, rated for likelihood and
+  impact, with the response and residual risk for each.
+- Feedback and bug reports go through `.github/ISSUE_TEMPLATE/`; vulnerabilities and agent-caused
+  incidents through `SECURITY.md`.
+- Dependabot (`.github/dependabot.yml`) and a weekly CI run keep checking for new risks when the code
+  hasn't changed.
+
 ## Repository settings (not in files)
 The `main` ruleset, set in Settings → Rules:
 - Require a pull request: 1 approval, review from code owners, dismiss stale approvals, require
