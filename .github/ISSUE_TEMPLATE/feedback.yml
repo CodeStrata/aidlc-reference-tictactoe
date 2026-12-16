@@ -1,0 +1,16 @@
+name: Feedback on how this repository is governed
+description: Something in the AI development controls (agent settings, policy, review, the risk register) that should change.
+labels: [governance]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What should change and why. Code owners review it at the next quarterly review, or sooner.
+    validations:
+      required: true
+  - type: input
+    id: risk
+    attributes:
+      label: Related risk
+      description: A risk number from docs/governance/risk-register.md, or "new".

@@ -1,0 +1,20 @@
+name: Bug report
+description: The game does something the rules in specs/game-rules.md don't allow, or the page is broken.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Moves you made, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Do you think a coding agent's change caused this?
+      options: ["Don't know", "Yes", "No"]
